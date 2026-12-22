@@ -1,18 +1,18 @@
-# Airflow Best Practices
+# Boas práticas de Airflow
 
-Collection of Apache Airflow 2.x DAGs demonstrating modern patterns and best practices. Each DAG is a self-contained, working example of a specific concept.
+Coleção de DAGs do Apache Airflow 2.x que demonstram padrões modernos e boas práticas. Cada DAG é um exemplo funcional e independente de um conceito específico.
 
 ## DAGs
 
-| # | DAG ID | Pattern Demonstrated |
+| # | DAG ID | Padrão demonstrado |
 |---|--------|----------------------|
-| 01 | `01_taskflow_api` | `@task` decorator, typed XComs, `expand()` |
-| 02 | `02_dynamic_task_mapping` | `.expand()` for parallel processing |
-| 03 | `03_sensors_and_hooks` | `HttpSensor` + custom `BaseHook` |
+| 01 | `01_taskflow_api` | Decorator `@task`, XComs tipados, `expand()` |
+| 02 | `02_dynamic_task_mapping` | `.expand()` para processamento paralelo |
+| 03 | `03_sensors_and_hooks` | `HttpSensor` + `BaseHook` customizado |
 | 04 | `04_branching_and_xcoms` | `BranchPythonOperator` + XCom pull |
 | 05 | `05_data_quality_checks` | `SQLCheckOperator`, `SQLValueCheckOperator` |
 
-## Quick Start
+## Início rápido
 
 ```bash
 git clone https://github.com/your-username/airflow-best-practices
@@ -21,19 +21,19 @@ cp .env.example .env
 docker compose up -d
 ```
 
-Airflow UI: http://localhost:8080 (admin/admin)
+Interface do Airflow: http://localhost:8080 (admin/admin)
 
-## Running Tests
+## Executando os testes
 
 ```bash
 pip install apache-airflow pytest
 pytest tests/ -v
 ```
 
-## Pattern Details
+## Detalhes dos padrões
 
 ### 01 — TaskFlow API
-Uses the modern `@task` decorator instead of `PythonOperator`. Fetches weather for 5 Brazilian cities, transforms, and saves to a JSON file. Demonstrates typed XCom passing between tasks.
+Usa o decorator moderno `@task` em vez de `PythonOperator`. Busca o clima de 5 cidades brasileiras, transforma e salva em um arquivo JSON. Demonstra a passagem de XComs tipados entre tasks.
 
 ```python
 @task()
@@ -44,25 +44,25 @@ raw_data = fetch_weather.expand(city=CITIES)
 ```
 
 ### 02 — Dynamic Task Mapping
-Uses `.expand()` to generate one task instance per item in a list. Fetches IBGE municipality data for 8 Brazilian states in parallel — the list could come from a database or config file.
+Usa `.expand()` para gerar uma instância de task por item de uma lista. Busca dados de municípios do IBGE para 8 estados brasileiros em paralelo — a lista poderia vir de um banco ou arquivo de configuração.
 
 ```python
 results = fetch_municipalities.expand(state_code=states)
 ```
 
-### 03 — Sensors and Custom Hooks
-Demonstrates `HttpSensor` (waits for an API to respond before proceeding) and a custom `WeatherHook` that encapsulates all API interaction logic, reusable across DAGs.
+### 03 — Sensors e hooks customizados
+Demonstra o `HttpSensor` (espera uma API responder antes de prosseguir) e um `WeatherHook` customizado que encapsula toda a lógica de interação com a API, reutilizável entre DAGs.
 
-### 04 — Branching and XComs
-Uses `BranchPythonOperator` to route execution based on a data quality check. Passes data between tasks via XComs. Uses `trigger_rule="none_failed_min_one_success"` on the join task.
+### 04 — Branching e XComs
+Usa `BranchPythonOperator` para direcionar a execução com base em uma checagem de qualidade de dados. Passa dados entre tasks via XComs. Usa `trigger_rule="none_failed_min_one_success"` na task de junção.
 
-### 05 — Data Quality with SQL Operators
-Uses built-in SQL operators to enforce quality rules without writing custom Python:
-- `SQLCheckOperator` — asserts a SQL expression returns truthy
-- `SQLValueCheckOperator` — checks a value is within a tolerance
-- `SQLThresholdCheckOperator` — checks a value is within min/max bounds
+### 05 — Qualidade de dados com operadores SQL
+Usa operadores SQL nativos para aplicar regras de qualidade sem escrever Python customizado:
+- `SQLCheckOperator` — verifica que uma expressão SQL retorna um valor verdadeiro
+- `SQLValueCheckOperator` — verifica que um valor está dentro de uma tolerância
+- `SQLThresholdCheckOperator` — verifica que um valor está entre os limites mínimo e máximo
 
-## Project Structure
+## Estrutura do projeto
 
 ```
 dags/
@@ -73,7 +73,7 @@ dags/
 └── 05_data_quality_checks.py
 plugins/
 └── hooks/
-    └── weather_hook.py       # Reusable custom hook
+    └── weather_hook.py       # Hook customizado reutilizável
 tests/
-└── test_dag_integrity.py     # Validates all DAGs load correctly
+└── test_dag_integrity.py     # Valida que todas as DAGs carregam corretamente
 ```
