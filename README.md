@@ -15,7 +15,7 @@ Coleção de DAGs do Apache Airflow 2.x que demonstram padrões modernos e boas 
 ## Início rápido
 
 ```bash
-git clone https://github.com/your-username/airflow-best-practices
+git clone https://github.com/joaofiorentin1/airflow-best-practices
 cd airflow-best-practices
 cp .env.example .env
 docker compose up -d
